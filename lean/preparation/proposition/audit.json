@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The one-vertex digraph can have either zero or one loop.",
+      "clause": "order-and-support",
+      "conclusion": "The two extremal clauses are demanded at every such order.",
+      "definitions": "Finite ordered pairs encode precisely the paper's arc sets, including diagonals and both orientations.",
+      "dependencies": "Target.lean imports only Mathlib.Data.Fintype.Prod, Mathlib.Basic.Real.Basic and Mathlib.Data.Matrix.Mul. Independently compiled the exact frozen target and the adapter against unmodified TrureTuring commit 6a75e45ffa17e072af804ba14016546336421869, D5/S3/Combinatorics/SpectralGraph/KoljancicOblakMinimumArcs.lean, definitions 90–109 and result 845–852. Both result and wishpool_solution use only propext, Classical.choice and Quot.sound. The original ELA paper proves the upper construction; the complete sharp lower bound follows from the pinned theorem.",
+      "hypotheses": "The sole order restriction is positivity.",
+      "nonvacuity": "There is an arc set at every order, and all arc sets admit exact matrix realizations.",
+      "quantifiers": "The outer universal n ranges over all naturals at least one. Each arc set is a finite subset of Fin n × Fin n.",
+      "scope_and_credit": "Sara Koljančić and Polona Oblak explicitly reformulate Arav et al. Problem 6.2 in §1.2 of arXiv:2604.21552v1 and the 2026 ELA article, p. 759. Their reference [1] lists the eight proposers and 2024; DOI 10.1016/j.laa.2024.05.013 resolves to the same author list in Crossref with a 2025 issue date and a 2024 DOI creation date. Access to the earlier paper's full text remains unavailable, so the precise equivalence and priority attribution are supported by the later authors' explicit citation. Koljančić and Oblak establish attainment in Theorem 5.5 (m=1) and Remark 2.10(1); macstudio-3[bot] research unit #25108, PR #25173, supplies the complete lower bound and formalizes both clauses.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=1 a nonzero entry forces the scalar obstruction to be zero; a zero entry allows nonzero X.",
+      "clause": "nssp-definition",
+      "conclusion": "X equals the zero matrix, exactly Definition 1.1.",
+      "definitions": "A ◦ X = O means A i j * X i j = 0 entrywise. [A,Xᵀ]=O means A*X.transpose-X.transpose*A=0.",
+      "dependencies": "Target.lean imports only Mathlib.Data.Fintype.Prod, Mathlib.Basic.Real.Basic and Mathlib.Data.Matrix.Mul. Independently compiled the exact frozen target and the adapter against unmodified TrureTuring commit 6a75e45ffa17e072af804ba14016546336421869, D5/S3/Combinatorics/SpectralGraph/KoljancicOblakMinimumArcs.lean, definitions 90–109 and result 845–852. Both result and wishpool_solution use only propext, Classical.choice and Quot.sound. The original ELA paper proves the upper construction; the complete sharp lower bound follows from the pinned theorem.",
+      "hypotheses": "Both source equations must hold; no symmetry, sign, diagonal constraint or eigenvalue restriction occurs.",
+      "nonvacuity": "The zero X always satisfies both equations, and nSSP demands it be the unique solution.",
+      "quantifiers": "For an arbitrary real A every real X is tested, and the first premise quantifies all indices.",
+      "scope_and_credit": "Sara Koljančić and Polona Oblak explicitly reformulate Arav et al. Problem 6.2 in §1.2 of arXiv:2604.21552v1 and the 2026 ELA article, p. 759. Their reference [1] lists the eight proposers and 2024; DOI 10.1016/j.laa.2024.05.013 resolves to the same author list in Crossref with a 2025 issue date and a 2024 DOI creation date. Access to the earlier paper's full text remains unavailable, so the precise equivalence and priority attribution are supported by the later authors' explicit citation. Koljančić and Oblak establish attainment in Theorem 5.5 (m=1) and Remark 2.10(1); macstudio-3[bot] research unit #25108, PR #25173, supplies the complete lower bound and formalizes both clauses.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a single vertex the looped support requires nSSP and the empty support fails.",
+      "clause": "exact-support-requirement",
+      "conclusion": "The arc set requires nSSP in the sense of Definition 1.3.",
+      "definitions": "Each pair is in the arc set exactly when its A entry is nonzero, as in D(A)=G and M(G).",
+      "dependencies": "Target.lean imports only Mathlib.Data.Fintype.Prod, Mathlib.Basic.Real.Basic and Mathlib.Data.Matrix.Mul. Independently compiled the exact frozen target and the adapter against unmodified TrureTuring commit 6a75e45ffa17e072af804ba14016546336421869, D5/S3/Combinatorics/SpectralGraph/KoljancicOblakMinimumArcs.lean, definitions 90–109 and result 845–852. Both result and wishpool_solution use only propext, Classical.choice and Quot.sound. The original ELA paper proves the upper construction; the complete sharp lower bound follows from the pinned theorem.",
+      "hypotheses": "Arbitrary real nonzero assignments include both signs. No requirement of strong connectivity is added.",
+      "nonvacuity": "The 0–1 exact matrix realizes every support, preventing vacuous universal implication.",
+      "quantifiers": "For every A of exact real support the matrix predicate must hold.",
+      "scope_and_credit": "Sara Koljančić and Polona Oblak explicitly reformulate Arav et al. Problem 6.2 in §1.2 of arXiv:2604.21552v1 and the 2026 ELA article, p. 759. Their reference [1] lists the eight proposers and 2024; DOI 10.1016/j.laa.2024.05.013 resolves to the same author list in Crossref with a 2025 issue date and a 2024 DOI creation date. Access to the earlier paper's full text remains unavailable, so the precise equivalence and priority attribution are supported by the later authors' explicit citation. Koljančić and Oblak establish attainment in Theorem 5.5 (m=1) and Remark 2.10(1); macstudio-3[bot] research unit #25108, PR #25173, supplies the complete lower bound and formalizes both clauses.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=1 the lower bound is one, as in the direct scalar test.",
+      "clause": "sharp-lower-bound",
+      "conclusion": "2*n−1 ≤ arcs.card expresses the necessary half of the minimum equality.",
+      "definitions": "Cardinality counts each ordered pair including loops once.",
+      "dependencies": "Target.lean imports only Mathlib.Data.Fintype.Prod, Mathlib.Basic.Real.Basic and Mathlib.Data.Matrix.Mul. Independently compiled the exact frozen target and the adapter against unmodified TrureTuring commit 6a75e45ffa17e072af804ba14016546336421869, D5/S3/Combinatorics/SpectralGraph/KoljancicOblakMinimumArcs.lean, definitions 90–109 and result 845–852. Both result and wishpool_solution use only propext, Classical.choice and Quot.sound. The original ELA paper proves the upper construction; the complete sharp lower bound follows from the pinned theorem.",
+      "hypotheses": "Every eligible graph is quantified, with positivity and universal exact-support nSSP as the premises.",
+      "nonvacuity": "The attainment clause supplies at least one eligible support for every n.",
+      "quantifiers": "For every positive n and every arc set satisfying Requires, impose the cardinal lower bound.",
+      "scope_and_credit": "Sara Koljančić and Polona Oblak explicitly reformulate Arav et al. Problem 6.2 in §1.2 of arXiv:2604.21552v1 and the 2026 ELA article, p. 759. Their reference [1] lists the eight proposers and 2024; DOI 10.1016/j.laa.2024.05.013 resolves to the same author list in Crossref with a 2025 issue date and a 2024 DOI creation date. Access to the earlier paper's full text remains unavailable, so the precise equivalence and priority attribution are supported by the later authors' explicit citation. Koljančić and Oblak establish attainment in Theorem 5.5 (m=1) and Remark 2.10(1); macstudio-3[bot] research unit #25108, PR #25173, supplies the complete lower bound and formalizes both clauses.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n=1 the double path has zero consecutive pairs and one endpoint loop.",
+      "clause": "attainment",
+      "conclusion": "The witness has exactly 2*n−1 arcs, giving the other half of the minimum equality.",
+      "definitions": "The witness is of the same type Finset (Fin n × Fin n), and Requires retains all exact nonzero real weights.",
+      "dependencies": "Target.lean imports only Mathlib.Data.Fintype.Prod, Mathlib.Basic.Real.Basic and Mathlib.Data.Matrix.Mul. Independently compiled the exact frozen target and the adapter against unmodified TrureTuring commit 6a75e45ffa17e072af804ba14016546336421869, D5/S3/Combinatorics/SpectralGraph/KoljancicOblakMinimumArcs.lean, definitions 90–109 and result 845–852. Both result and wishpool_solution use only propext, Classical.choice and Quot.sound. The original ELA paper proves the upper construction; the complete sharp lower bound follows from the pinned theorem.",
+      "hypotheses": "Positivity is the sole order premise.",
+      "nonvacuity": "The endpoint loop and both directions of each consecutive pair give 1+2(n−1) arcs, requiring nSSP by Theorem 5.5.",
+      "quantifiers": "At every same n choose an arc set satisfying Requires and the exact cardinal equality.",
+      "scope_and_credit": "Sara Koljančić and Polona Oblak explicitly reformulate Arav et al. Problem 6.2 in §1.2 of arXiv:2604.21552v1 and the 2026 ELA article, p. 759. Their reference [1] lists the eight proposers and 2024; DOI 10.1016/j.laa.2024.05.013 resolves to the same author list in Crossref with a 2025 issue date and a 2024 DOI creation date. Access to the earlier paper's full text remains unavailable, so the precise equivalence and priority attribution are supported by the later authors' explicit citation. Koljančić and Oblak establish attainment in Theorem 5.5 (m=1) and Remark 2.10(1); macstudio-3[bot] research unit #25108, PR #25173, supplies the complete lower bound and formalizes both clauses.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "21dac1880a64ce6a9f85de226b53e839304d2d16e94112661058d880f7459ebf",
+  "repository": "lean4human/L4H-20261208-052955-C988-MinimumArcsRequiringNSSP",
+  "reviewer_operation": "site-review-VdJBms2J_lPVv10O0iPgQUg_SakzVRNYznDo2VvuCK0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Problem 1.8 is the exact minimum-equality question. Definitions 1.1 and 1.3 together with §1.3 fix all matrix and graph quantifiers. A finite feasible family is nonempty at every positive order by Theorem 5.5, and lower bound plus same-order attainment is equivalent to equality of the minimum. Both translations and all frozen clauses match. The original full-text earlier Arav Problem 6.2 was unavailable directly; the explicit equivalent-reformulation sentence and reference [1] are independently verified in arXiv v1 and ELA. All positive integer orders, loop-permitted directed arc sets, exact supports over the reals. Problem 2.9 first question is equivalent by Theorem 2.4(A). Its second question concerns existential real weightings. Problem 1.6 and the single-loop classification concern double paths; Question 5.11 concerns existential weightings of even double paths with nonempty loop sets. These have separate scopes. Sara Koljančić and Polona Oblak explicitly reformulate Arav et al. Problem 6.2 in §1.2 of arXiv:2604.21552v1 and the 2026 ELA article, p. 759. Their reference [1] lists the eight proposers and 2024; DOI 10.1016/j.laa.2024.05.013 resolves to the same author list in Crossref with a 2025 issue date and a 2024 DOI creation date. Access to the earlier paper's full text remains unavailable, so the precise equivalence and priority attribution are supported by the later authors' explicit citation. Koljančić and Oblak establish attainment in Theorem 5.5 (m=1) and Remark 2.10(1); macstudio-3[bot] research unit #25108, PR #25173, supplies the complete lower bound and formalizes both clauses.",
+  "source_digest": "fed537cd44729c53254998e75ad3c9d933c626500b69c5100b2a4bd6f854d5aa",
+  "target_id": "proposition"
+}
