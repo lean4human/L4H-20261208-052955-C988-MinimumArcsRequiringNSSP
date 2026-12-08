@@ -9,5 +9,40 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-052955-C988-MinimumArcsRequiringNSSP",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "At each positive order $n$, consider the directed graphs whose arc sets force the nonsymmetric strong spectral property for every real matrix with exactly that support. Must every such graph have at least $2n-1$ arcs, with some such graph on the same $n$ vertices attaining exactly $2n-1$?",
+          "title": "Minimum arc count for digraphs requiring the nonsymmetric strong spectral property (Koljančić–Oblak, Problem 1.8)",
+          "value": "The minimum measures how sparse a zero–nonzero pattern can be while guaranteeing the same matrix property for every assignment of real arc weights."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，考虑这样一类 $n$ 顶点有向图：凡是非零位置与图的弧集恰好一致的实矩阵，都具有非对称强谱性质。是否这类图都至少有 $2n-1$ 条弧，并且在同一阶上能找到恰有 $2n-1$ 条弧的这类图？",
+          "title": "必具非对称强谱性质的有向图的最少弧数（Koljančić–Oblak，问题 1.8）",
+          "value": "该最小值刻画一种零与非零位置模式可以有多稀疏，同时仍保证每种实数弧权重赋值都具有同一矩阵性质。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Marina Arav",
+          "Frank J. Hall",
+          "Hein van der Holst",
+          "Zhongshan Li",
+          "Aram Mathivanan",
+          "Jiamin Pan",
+          "Hanfei Xu",
+          "Zheng Yang"
+        ],
+        "locator": "Arav et al., Problem 6.2, as cited in Koljančić–Oblak §1.2 and ref. [1]. Equivalent formulation in Koljančić–Oblak, arXiv:2604.21552v1, Problem 1.8, PDF p. 5 and journal p. 759. Definitions 1.1 and 1.3 and §1.3 fix the matrix property, the universal quantifier and the arc convention. Problem 2.9, first question, has the same feasible arc counts by Theorem 2.4(A).",
+        "path": "README.md",
+        "prior_credit": "Sara Koljančić and Polona Oblak supply attainment at every positive order: their Theorem 5.5 with m = 1 gives the bidirected path with one endpoint loop for all exact real weightings, and their Remark 2.10(1) counts its 2n−1 arcs. Their article provides partial lower bounds, including selected families and small orders. The TrureTuring #25108 research unit, recorded under macstudio-3[bot], supplies the complete all-order lower bound and formalizes both clauses in #25173.",
+        "revision": "a6e684094692211606dd3bc8f6a76fad16b6fba5",
+        "sha256": "fed537cd44729c53254998e75ad3c9d933c626500b69c5100b2a4bd6f854d5aa"
+      },
+      "state": "preparing",
+      "target_digest": "96896308802a39a117cf828bbb20cea79147a86347d817c4c2ca05b5ea34100f"
+    }
+  }
 }
