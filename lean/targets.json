@@ -24,6 +24,30 @@
           "value": "该最小值刻画一种零与非零位置模式可以有多稀疏，同时仍保证每种实数弧权重赋值都具有同一矩阵性质。"
         }
       },
+      "review": {
+        "boundary_cases": "n=1 is included, with the single-loop support attaining cardinality one. For an empty support A=0 and any nonzero X witness failure at positive order. The paper's question is posed for positive order; natural subtraction gives the usual integer expression 2n−1 on this domain.",
+        "correspondence": {
+          "conclusion": "Every requiring graph has at least 2n−1 arcs and at each positive order one requiring graph attains that count.",
+          "correspondence": "Definitions and quantifiers in frozen README.md and both language versions agree with the source and Target.lean lines 7–23. Relabeling [n] to Fin n preserves entries, matrix operations and cardinality.",
+          "definitions": "Definition 1.1 uses the entrywise product and the commutator with X transpose; Definition 1.3 quantifies every real A with D(A)=G. Subsection 1.3 defines arcs as ordered pairs and permits loops. Fin n relabels [n] by a bijection, Finset eliminates multiplicities, and real matrices include arbitrary nonzero signed weights.",
+          "hypotheses": "All positive orders; every real matrix of the specified exact arc support; every obstruction X satisfying both equations.",
+          "reviewer": "site-review-VdJBms2J_lPVv10O0iPgQUg_SakzVRNYznDo2VvuCK0",
+          "scope": "All positive integer orders, loop-permitted directed arc sets, exact supports over the reals. Problem 2.9 first question is equivalent by Theorem 2.4(A). Its second question concerns existential real weightings. Problem 1.6 and the single-loop classification concern double paths; Question 5.11 concerns existential weightings of even double paths with nonempty loop sets. These have separate scopes.",
+          "source_statement": "Is the minimum number of arcs in a directed graph G on n vertices that requires the nSSP equal to 2n−1? (arXiv:2604.21552v1, Problem 1.8, PDF p. 5; ELA 42 p. 759.)"
+        },
+        "dependencies": "Target.lean imports only Mathlib.Data.Fintype.Prod, Mathlib.Basic.Real.Basic and Mathlib.Data.Matrix.Mul. Independently compiled the exact frozen target and the adapter against unmodified TrureTuring commit 6a75e45ffa17e072af804ba14016546336421869, D5/S3/Combinatorics/SpectralGraph/KoljancicOblakMinimumArcs.lean, definitions 90–109 and result 845–852. Both result and wishpool_solution use only propext, Classical.choice and Quot.sound. The original ELA paper proves the upper construction; the complete sharp lower bound follows from the pinned theorem.",
+        "domains": "Definition 1.1 uses the entrywise product and the commutator with X transpose; Definition 1.3 quantifies every real A with D(A)=G. Subsection 1.3 defines arcs as ordered pairs and permits loops. Fin n relabels [n] by a bijection, Finset eliminates multiplicities, and real matrices include arbitrary nonzero signed weights.",
+        "evidence": {
+          "audit_sha256": "299bc8a3c977e3a2dfa69cc9cc0f3f2bbd1ca253df53571ba09c9263b11f6fb1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "21dac1880a64ce6a9f85de226b53e839304d2d16e94112661058d880f7459ebf"
+        },
+        "nonvacuity": "Every arc set has a real exact-support realization using 1 on arcs and 0 elsewhere. Each positive order has a requiring graph by the endpoint-looped double path (Theorem 5.5 with m=1), so the minimum exists and the equality is captured by the two clauses.",
+        "preparer": "site-publication-a6e684094692211606dd3bc8f6a76fad16b6fba5",
+        "reviewer": "site-review-VdJBms2J_lPVv10O0iPgQUg_SakzVRNYznDo2VvuCK0",
+        "source_sha256": "fed537cd44729c53254998e75ad3c9d933c626500b69c5100b2a4bd6f854d5aa",
+        "target_digest": "96896308802a39a117cf828bbb20cea79147a86347d817c4c2ca05b5ea34100f"
+      },
       "source": {
         "authors": [
           "Marina Arav",
@@ -41,7 +65,7 @@
         "revision": "a6e684094692211606dd3bc8f6a76fad16b6fba5",
         "sha256": "fed537cd44729c53254998e75ad3c9d933c626500b69c5100b2a4bd6f854d5aa"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "96896308802a39a117cf828bbb20cea79147a86347d817c4c2ca05b5ea34100f"
     }
   }

@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Label the $n\\ge 1$ vertices by $1,\\ldots,n$. An arc set $E$ consists of ordered pairs, including permitted loops, with each pair counted once.",
+      "id": "order-and-support",
+      "lean_fragment": "∀ n : ℕ, 1 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The matrix $A$ has the property if every real $n\\times n$ matrix $X$ satisfying $A_{ij}X_{ij}=0$ for all $i,j$ and $AX^{\\mathsf T}-X^{\\mathsf T}A=0$ equals the zero matrix.",
+      "id": "nssp-definition",
+      "lean_fragment": "∀ X : Matrix (Fin n) (Fin n) ℝ,\n    (∀ i j, A i j * X i j = 0) →\n    A * X.transpose - X.transpose * A = 0 →\n    X = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A matrix $A$ has exact support $E$ when $A_{ij}\\ne0$ if and only if $(i,j)\\in E$. Each arc weight can be any nonzero real number.",
+      "id": "exact-support-requirement",
+      "lean_fragment": "∀ A : Matrix (Fin n) (Fin n) ℝ,\n    (∀ i j, A i j ≠ 0 ↔ (i, j) ∈ arcs) →\n    koljancicOblakHasNSSP A",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must every such graph have at least $2n-1$ arcs",
+      "id": "sharp-lower-bound",
+      "lean_fragment": "(∀ arcs : Finset (Fin n × Fin n), koljancicOblakRequiresNSSP arcs → 2 * n - 1 ≤ arcs.card)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with some such graph on the same $n$ vertices attaining exactly $2n-1$?",
+      "id": "attainment",
+      "lean_fragment": "∃ arcs : Finset (Fin n × Fin n), koljancicOblakRequiresNSSP arcs ∧ arcs.card = 2 * n - 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a6e684094692211606dd3bc8f6a76fad16b6fba5",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target asks the sharp all-order lower bound and its attainment, with unrestricted real exact-support weightings.",
+      "credit": "Sara Koljančić and Polona Oblak explicitly reformulate Arav et al. Problem 6.2 in §1.2 of arXiv:2604.21552v1 and the 2026 ELA article, p. 759. Their reference [1] lists the eight proposers and 2024; DOI 10.1016/j.laa.2024.05.013 resolves to the same author list in Crossref with a 2025 issue date and a 2024 DOI creation date. Access to the earlier paper's full text remains unavailable, so the precise equivalence and priority attribution are supported by the later authors' explicit citation. Koljančić and Oblak establish attainment in Theorem 5.5 (m=1) and Remark 2.10(1); macstudio-3[bot] research unit #25108, PR #25173, supplies the complete lower bound and formalizes both clauses.",
+      "motivation": "Determine how sparse a directed zero–nonzero pattern may be while every real matrix realizing it retains the nonsymmetric strong spectral property.",
+      "statement": "At each positive order $n$, consider the directed graphs whose arc sets force the nonsymmetric strong spectral property for every real matrix with exactly that support. Must every such graph have at least $2n-1$ arcs, with some such graph on the same $n$ vertices attaining exactly $2n-1$?",
+      "title": "Minimum arc count for digraphs requiring the nonsymmetric strong spectral property (Koljančić–Oblak, Problem 1.8)"
+    },
+    "zh": {
+      "contribution": "冻结命题包含所有正阶上的下界及同阶取等，保持实权任意的全称量词。",
+      "credit": "Arav 等八位作者的问题 6.2 由 Koljančić 与 Oblak 在 2026 年论文第 1.2 节明确等价重述为问题 1.8。原文定理 5.5 取 m=1 与注 2.10(1) 给出取等。TrureTuring #25108 与 #25173 提供完整下界并形式化两部分。较早文献全文无法直接获取，归属依据可核对的后续论文及 DOI 元数据。",
+      "motivation": "确定使每个精确支撑实矩阵均具有非对称强谱性质的有向零非零模式最少需要多少条弧。",
+      "statement": "对每个正整数 $n$，考虑这样一类 $n$ 顶点有向图：凡是非零位置与图的弧集恰好一致的实矩阵，都具有非对称强谱性质。是否这类图都至少有 $2n-1$ 条弧，并且在同一阶上能找到恰有 $2n-1$ 条弧的这类图？",
+      "title": "必具非对称强谱性质的有向图的最少弧数（Koljančić–Oblak，问题 1.8）"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-052955-C988-MinimumArcsRequiringNSSP",
+  "review_scope": {
+    "boundary_cases": "n=1 is included, with the single-loop support attaining cardinality one. For an empty support A=0 and any nonzero X witness failure at positive order. The paper's question is posed for positive order; natural subtraction gives the usual integer expression 2n−1 on this domain.",
+    "correspondence": {
+      "conclusion": "Every requiring graph has at least 2n−1 arcs and at each positive order one requiring graph attains that count.",
+      "correspondence": "Definitions and quantifiers in frozen README.md and both language versions agree with the source and Target.lean lines 7–23. Relabeling [n] to Fin n preserves entries, matrix operations and cardinality.",
+      "definitions": "Definition 1.1 uses the entrywise product and the commutator with X transpose; Definition 1.3 quantifies every real A with D(A)=G. Subsection 1.3 defines arcs as ordered pairs and permits loops. Fin n relabels [n] by a bijection, Finset eliminates multiplicities, and real matrices include arbitrary nonzero signed weights.",
+      "hypotheses": "All positive orders; every real matrix of the specified exact arc support; every obstruction X satisfying both equations.",
+      "reviewer": "site-review-VdJBms2J_lPVv10O0iPgQUg_SakzVRNYznDo2VvuCK0",
+      "scope": "All positive integer orders, loop-permitted directed arc sets, exact supports over the reals. Problem 2.9 first question is equivalent by Theorem 2.4(A). Its second question concerns existential real weightings. Problem 1.6 and the single-loop classification concern double paths; Question 5.11 concerns existential weightings of even double paths with nonempty loop sets. These have separate scopes.",
+      "source_statement": "Is the minimum number of arcs in a directed graph G on n vertices that requires the nSSP equal to 2n−1? (arXiv:2604.21552v1, Problem 1.8, PDF p. 5; ELA 42 p. 759.)"
+    },
+    "dependencies": "Target.lean imports only Mathlib.Data.Fintype.Prod, Mathlib.Basic.Real.Basic and Mathlib.Data.Matrix.Mul. Independently compiled the exact frozen target and the adapter against unmodified TrureTuring commit 6a75e45ffa17e072af804ba14016546336421869, D5/S3/Combinatorics/SpectralGraph/KoljancicOblakMinimumArcs.lean, definitions 90–109 and result 845–852. Both result and wishpool_solution use only propext, Classical.choice and Quot.sound. The original ELA paper proves the upper construction; the complete sharp lower bound follows from the pinned theorem.",
+    "domains": "Definition 1.1 uses the entrywise product and the commutator with X transpose; Definition 1.3 quantifies every real A with D(A)=G. Subsection 1.3 defines arcs as ordered pairs and permits loops. Fin n relabels [n] by a bijection, Finset eliminates multiplicities, and real matrices include arbitrary nonzero signed weights.",
+    "nonvacuity": "Every arc set has a real exact-support realization using 1 on arcs and 0 elsewhere. Each positive order has a requiring graph by the endpoint-looped double path (Theorem 5.5 with m=1), so the minimum exists and the equality is captured by the two clauses.",
+    "preparer": "site-publication-a6e684094692211606dd3bc8f6a76fad16b6fba5",
+    "reviewer": "site-review-VdJBms2J_lPVv10O0iPgQUg_SakzVRNYznDo2VvuCK0",
+    "source_sha256": "fed537cd44729c53254998e75ad3c9d933c626500b69c5100b2a4bd6f854d5aa",
+    "target_digest": "96896308802a39a117cf828bbb20cea79147a86347d817c4c2ca05b5ea34100f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Marina Arav",
+      "Frank J. Hall",
+      "Hein van der Holst",
+      "Zhongshan Li",
+      "Aram Mathivanan",
+      "Jiamin Pan",
+      "Hanfei Xu",
+      "Zheng Yang"
+    ],
+    "locator": "Arav et al., Problem 6.2, as cited in Koljančić–Oblak §1.2 and ref. [1]. Equivalent formulation in Koljančić–Oblak, arXiv:2604.21552v1, Problem 1.8, PDF p. 5 and journal p. 759. Definitions 1.1 and 1.3 and §1.3 fix the matrix property, the universal quantifier and the arc convention. Problem 2.9, first question, has the same feasible arc counts by Theorem 2.4(A).",
+    "path": "README.md",
+    "prior_credit": "Sara Koljančić and Polona Oblak supply attainment at every positive order: their Theorem 5.5 with m = 1 gives the bidirected path with one endpoint loop for all exact real weightings, and their Remark 2.10(1) counts its 2n−1 arcs. Their article provides partial lower bounds, including selected families and small orders. The TrureTuring #25108 research unit, recorded under macstudio-3[bot], supplies the complete all-order lower bound and formalizes both clauses in #25173.",
+    "revision": "a6e684094692211606dd3bc8f6a76fad16b6fba5",
+    "sha256": "fed537cd44729c53254998e75ad3c9d933c626500b69c5100b2a4bd6f854d5aa"
+  },
+  "source_digest": "fed537cd44729c53254998e75ad3c9d933c626500b69c5100b2a4bd6f854d5aa",
+  "sources": {
+    "README.md": {
+      "sha256": "fed537cd44729c53254998e75ad3c9d933c626500b69c5100b2a4bd6f854d5aa"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Fintype.Prod\nimport Mathlib.Basic.Real.Basic\nimport Mathlib.Data.Matrix.Mul\n\n/-- A real matrix has nSSP if the entrywise and commutator equations force\nthe obstruction matrix to vanish. -/\ndef koljancicOblakHasNSSP {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) : Prop :=\n  ∀ X : Matrix (Fin n) (Fin n) ℝ,\n    (∀ i j, A i j * X i j = 0) →\n    A * X.transpose - X.transpose * A = 0 →\n    X = 0\n\n/-- The arc set requires nSSP when every real matrix of exactly that support has nSSP. -/\ndef koljancicOblakRequiresNSSP {n : ℕ} (arcs : Finset (Fin n × Fin n)) : Prop :=\n  ∀ A : Matrix (Fin n) (Fin n) ℝ,\n    (∀ i j, A i j ≠ 0 ↔ (i, j) ∈ arcs) →\n    koljancicOblakHasNSSP A\n\n/-- For each positive order the proposed lower bound is attained at that same order. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n →\n    (∀ arcs : Finset (Fin n × Fin n), koljancicOblakRequiresNSSP arcs → 2 * n - 1 ≤ arcs.card) ∧\n    ∃ arcs : Finset (Fin n × Fin n), koljancicOblakRequiresNSSP arcs ∧ arcs.card = 2 * n - 1\n",
+    "state": "preparing",
+    "target_digest": "96896308802a39a117cf828bbb20cea79147a86347d817c4c2ca05b5ea34100f"
+  },
+  "target_id": "proposition"
+}
